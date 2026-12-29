@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
+import { AutoStrip } from "@/components/AutoStrip";
 import { DaysLeft } from "@/components/DaysLeft";
 import { DhalMark, DhalPhoto, HeroRim, TalwarDivider } from "@/components/Dhal";
 import { Icon } from "@/components/Icon";
@@ -71,10 +72,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <div className="hero-dhal">
             <div
               className="hero-photo"
-              style={{
-                "--focus": site.murtiPhoto?.focus ?? "50% 30%",
-                "--focus-mobile": site.murtiPhoto?.focusMobile ?? site.murtiPhoto?.focus ?? "50% 30%",
-              } as CSSProperties}
+              style={{ "--focus": site.murtiPhoto?.focus ?? "50% 30%" } as CSSProperties}
             >
               {site.murtiPhoto ? (
                 <Image
@@ -82,7 +80,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   alt={site.murtiPhoto.alt[lang]}
                   fill
                   preload
-                  sizes="(min-width: 1024px) 60vw, 88vw"
+                  sizes="(min-width: 1024px) 46vw, 88vw"
                   className="object-cover"
                 />
               ) : (
@@ -103,13 +101,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <TodayTimings timings={site.timings} lang={lang} />
               {/* On phones the bottom bar always shows these two actions. */}
               <div className="mt-3 hidden grid-cols-2 gap-3 lg:grid">
-                <a href={links.directions} className="btn border-2 border-sindoor px-3 text-sindoor hover:bg-sand">
+                <a href={links.directions} className="btn bg-gold px-3 text-brown hover:bg-sand">
                   <Icon name="directions" />
                   {t.directionsLong}
                 </a>
-                <a href={links.donate} className="btn bg-gold px-3 text-brown hover:bg-sand">
-                  <Icon name="donate" />
-                  {t.donate}
+                <a href={links.call} className="btn border-2 border-sindoor px-3 text-sindoor hover:bg-sand">
+                  <Icon name="call" />
+                  {t.call}
                 </a>
               </div>
             </div>
@@ -243,8 +241,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <h2 className="title text-sindoor">{t.galleryTitle}</h2>
           <p className="mt-1">{t.swipe}</p>
         </div>
-        <div role="region" aria-label={t.galleryTitle}>
-          <ul className="strip" tabIndex={0}>
+        <AutoStrip label={t.galleryTitle} pause={t.galleryPause} play={t.galleryPlay}>
             {(site.gallery?.slice(0, 8) ?? [null, null, null]).map((photo, i) => (
               <li
                 key={i}
@@ -257,8 +254,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 </SectionPhoto>
               </li>
             ))}
-          </ul>
-        </div>
+        </AutoStrip>
         <div className="wrap">
           <a href={href(lang, "gallery")} className="more mt-3 text-sindoor">{t.galleryMore}</a>
           <PhotoCredits photos={photos} lang={lang} />

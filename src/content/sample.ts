@@ -7,13 +7,12 @@ import type { Photo, Site } from "./site";
 
 const commons = "https://commons.wikimedia.org/wiki/File:";
 const photo = (
-  file: string, hi: string, en: string, by: string, license: string, page: string, focus?: string, focusMobile?: string,
+  file: string, hi: string, en: string, by: string, license: string, page: string, focus?: string,
 ): Photo => ({
   src: `/sample/${file}.jpg`,
   alt: { hi: `नमूना फ़ोटो: ${hi}`, en: `Sample photo: ${en}` },
   credit: { by, license, url: commons + page },
   focus,
-  focusMobile,
 });
 
 const spires = photo("spires", "मंदिर के शिखर", "temple spires", "Rod Waddington from Kergunyah, Australia", "CC BY-SA 2.0", "Hindu_Temple,_Pushkar_(7438731182).jpg");
@@ -27,19 +26,7 @@ const sampleBio = { hi: "नमूना पाठ: इनका संक्ष
 const sampleTerm = { hi: "नमूना कार्यकाल", en: "Sample term" };
 
 export const sampleContent: Partial<Site> = {
-  trust: {
-    name: { hi: "नमूना मंदिर ट्रस्ट", en: "Sample Temple Trust" },
-    registrationNumber: "SAMPLE-0000",
-  },
-  murtiPhoto: photo("murti", "हनुमान जी की मूर्ति", "murti of Hanuman ji", "Rabs003", "CC BY-SA 4.0", "Hanuman_Idol,_Hanuman_Dhoka,_Kathmandu.JPG", "50% 42%", "50% 60%"),
-  address: {
-    hi: "123, नमूना मंदिर मार्ग, नमूना नगर, नमूना राज्य 000000",
-    en: "123, Sample Mandir Marg, Sample Nagar, Sample State 000000",
-  },
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=India",
-  phone: "+91 00000 00000",
-  whatsapp: "+91 00000 00000",
-  email: "sample@example.com",
+  murtiPhoto: photo("murti", "हनुमान जी की मूर्ति", "murti of Hanuman ji", "Rabs003", "CC BY-SA 4.0", "Hanuman_Idol,_Hanuman_Dhoka,_Kathmandu.JPG", "50% 60%"),
   social: [
     { name: { hi: "फ़ेसबुक", en: "Facebook" }, handle: "@sample_handle", url: null },
     { name: { hi: "इंस्टाग्राम", en: "Instagram" }, handle: "@sample_handle", url: null },

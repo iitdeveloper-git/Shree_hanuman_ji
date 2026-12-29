@@ -25,8 +25,6 @@ export type Photo = {
   alt: Text;
   /** CSS object-position, so a round crop never cuts the face. */
   focus?: string;
-  /** Same, for the phone hero, where the top of the circle is cut off. */
-  focusMobile?: string;
   /** Shown under the gallery when the licence requires it. */
   credit?: { by: string; license: string; url: string };
 };
@@ -42,7 +40,8 @@ export type Site = {
   address: Fact<Text>;
   mapsUrl: Fact<string>;
   mapsEmbedUrl: Fact<string>;
-  phone: Fact<string>;
+  /** The first one is used by the call buttons. */
+  phones: Fact<string[]>;
   whatsapp: Fact<string>;
   email: Fact<string>;
   /** `url` is only set for accounts the trust has confirmed as its own. */
@@ -75,14 +74,8 @@ export type Site = {
   /** youtube-nocookie.com/embed/... address. While null, live darshan is hidden. */
   liveEmbedUrl: Fact<string>;
   documents: { id: string; title: Text; files: Fact<{ title: Text; url: string }[]> }[];
-  /** How donations were spent, from the audited accounts. */
-  spending: Fact<{ year: string; items: { name: Text; percent: number }[] }>;
-  tax: { pan: Fact<string>; approvalNumber: Fact<string>; validity: Fact<Text> };
-  /** Only as verified in writing by the treasurer. */
-  bank: { accountName: Fact<string>; accountNumber: Fact<string>; ifsc: Fact<string>; branch: Fact<Text> };
-  upi: { name: Fact<string>; id: Fact<string>; qr: Fact<Photo> };
-  /** Refund decisions and approval of the policy pages' wording. */
-  policies: { approvedOn: Fact<string>; refundDays: Fact<number> };
+  /** Approval of the policy pages' wording. */
+  policies: { approvedOn: Fact<string> };
   gallery: Fact<Photo[]>;
 };
 
@@ -92,13 +85,24 @@ const site: Site = {
     hi: "श्री ढाल तलवार वाले हनुमान जी",
     en: "Shree Dhal Talwar Wale Hanuman Ji",
   },
-  trust: { name: null, registrationNumber: null },
+  // Committee name, address and phones: supplied by the temple, 29 December 2026.
+  trust: {
+    name: {
+      hi: "श्री ढाल तलवार हनुमान मंदिर सेवा समिति एवं समस्त भक्तगण",
+      en: "Shree Dhal Talwar Hanuman Mandir Seva Samiti and all devotees",
+    },
+    registrationNumber: null,
+  },
   murtiPhoto: null,
-  address: null,
-  mapsUrl: null,
+  address: {
+    hi: "बाबा श्री ढाल तलवार हनुमान मंदिर परिसर, कुंज बिहारी फेस-1, देवी आटस रोड, वृंदावन - 281121 (उत्तर प्रदेश)",
+    en: "Baba Shree Dhal Talwar Hanuman Mandir Parisar, Kunj Bihari Phase-1, Devi Atas Road, Vrindavan - 281121 (Uttar Pradesh)",
+  },
+  // A search for the address. Replace with the temple's own pin when supplied.
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("ढाल तलवार हनुमान मंदिर, कुंज बिहारी फेस-1, देवी आटस रोड, वृंदावन 281121")}`,
   mapsEmbedUrl: null,
-  phone: null,
-  whatsapp: null,
+  phones: ["+91 74668 48090", "+91 73109 36966"],
+  whatsapp: "+91 74668 48090",
   email: null,
   social: [
     { name: { hi: "फ़ेसबुक", en: "Facebook" }, handle: null, url: null },
@@ -146,11 +150,7 @@ const site: Site = {
     { id: "reports", title: { hi: "वार्षिक रिपोर्ट", en: "Annual reports" }, files: null },
     { id: "accounts", title: { hi: "ऑडिट किए हुए खाते", en: "Audited accounts" }, files: null },
   ],
-  spending: null,
-  tax: { pan: null, approvalNumber: null, validity: null },
-  bank: { accountName: null, accountNumber: null, ifsc: null, branch: null },
-  upi: { name: null, id: null, qr: null },
-  policies: { approvedOn: null, refundDays: null },
+  policies: { approvedOn: null },
 };
 
 export async function getSite(): Promise<Site> {

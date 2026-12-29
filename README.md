@@ -20,5 +20,4 @@ Settings and permissions are in `src/content/sound.ts`; the bells are generated 
 
 - `src/content/site.ts` holds every fact. `null` shows as "[To be added]".
 - `src/content/policies.ts` holds draft policies. After the trust approves them, set `policies.approvedOn`.
-- The donation form is a design preview and appears only while sample content is on. The live build shows "online donations have not started" until a payment gateway is connected.
 - The enquiry form opens the visitor's own WhatsApp or email. Nothing is stored.

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Missing } from "@/components/Missing";
-import { Block, PageHero, Visit } from "@/components/parts";
+import { Block, PageHero, PhotoCredits, Visit } from "@/components/parts";
 import { Shell } from "@/components/Shell";
 import { TodayTimings } from "@/components/TodayTimings";
 import { getSite, type DayOverride } from "@/content/site";
@@ -50,8 +50,8 @@ export default async function Darshan({ params }: PageProps<"/[lang]/darshan">) 
 
   return (
     <Shell lang={lang} slug="darshan" site={site}>
-      <PageHero title={c.title} lead={lead[lang]} lang={lang}>
-        <div className="mt-6 rounded-3xl bg-cream p-5 text-brown lg:p-7">
+      <PageHero title={c.title} lead={lead[lang]} photo={site.murtiPhoto} lang={lang}>
+        <div className="mt-5 rounded-3xl bg-cream p-5 text-start text-brown lg:p-7">
           <TodayTimings timings={site.timings} lang={lang} />
         </div>
       </PageHero>
@@ -114,6 +114,9 @@ export default async function Darshan({ params }: PageProps<"/[lang]/darshan">) 
       </Block>
 
       <Visit site={site} lang={lang} title={c.visit} />
+      <div className="wrap pb-10">
+        <PhotoCredits photos={[site.murtiPhoto]} lang={lang} />
+      </div>
     </Shell>
   );
 }

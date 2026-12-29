@@ -7,7 +7,7 @@ import { Block, PageHero, PhotoCredits, SectionPhoto } from "@/components/parts"
 import { Shell } from "@/components/Shell";
 import { getSite } from "@/content/site";
 import { ui } from "@/content/ui";
-import { href, isLang } from "@/lib/i18n";
+import { isLang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 const lead = {
@@ -15,8 +15,8 @@ const lead = {
   en: "The daily bhandara, our seva work, and how to ask for a puja.",
 };
 const copy = {
-  hi: { title: "सेवा और पूजा", puja: "पूजा", offering: "दक्षिणा", ask: "पूजा या सेवा के लिए पूछें", askNote: "यह पूछताछ है, बुकिंग नहीं। तिथि और समय मंदिर की पुष्टि के बाद ही पक्का माना जाए।", support: "सेवा में सहयोग करें", other: "कुछ और" },
-  en: { title: "Sevas and puja", puja: "Pujas", offering: "Offering", ask: "Ask about a puja or seva", askNote: "This is an enquiry, not a booking. Please treat the date and time as fixed only once the temple confirms it.", support: "Support this work", other: "Something else" },
+  hi: { title: "सेवा और पूजा", puja: "पूजा", offering: "दक्षिणा", ask: "पूजा या सेवा के लिए पूछें", askNote: "यह पूछताछ है, बुकिंग नहीं। तिथि और समय मंदिर की पुष्टि के बाद ही पक्का माना जाए।", other: "कुछ और" },
+  en: { title: "Sevas and puja", puja: "Pujas", offering: "Offering", ask: "Ask about a puja or seva", askNote: "This is an enquiry, not a booking. Please treat the date and time as fixed only once the temple confirms it.", other: "Something else" },
 };
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/sevas">): Promise<Metadata> {
@@ -34,7 +34,7 @@ export default async function Sevas({ params }: PageProps<"/[lang]/sevas">) {
   return (
     <Shell lang={lang} slug="sevas" site={site}>
       <PageHero title={c.title} lead={lead[lang]} photo={site.bhandara.photo} lang={lang}>
-        <p className="mt-6 flex items-center gap-5">
+        <p className="mt-4 flex items-center gap-5 text-start">
           <span className="font-display text-8xl leading-none text-gold" aria-hidden="true">365</span>
           <span className="text-xl font-bold leading-snug">{site.bhandara.summary[lang]}</span>
         </p>
@@ -57,7 +57,6 @@ export default async function Sevas({ params }: PageProps<"/[lang]/sevas">) {
             </li>
           ))}
         </ul>
-        <a href={href(lang, "donate")} className="btn mt-10 bg-gold text-brown hover:bg-sand">{c.support}</a>
       </Block>
 
       <Block title={c.puja} tone="brown">
@@ -84,7 +83,6 @@ export default async function Sevas({ params }: PageProps<"/[lang]/sevas">) {
           topics={[...(site.pujas ?? []).map((p) => p.name[lang]), site.bhandara.title[lang], ...site.sevas.map((s) => s.title[lang]), c.other]}
           whatsapp={site.whatsapp}
           email={site.email}
-          preview={site.isSample}
         />
         <div className="mt-10">
           <PhotoCredits photos={[site.bhandara.photo, ...site.sevas.map((s) => s.photo)]} lang={lang} />

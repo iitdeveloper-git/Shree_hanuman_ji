@@ -8,15 +8,16 @@ import { DhalMark } from "./Dhal";
 import { SoundToggle } from "./SoundToggle";
 import { Icon, type IconName } from "./Icon";
 
+export const telLink = (phone: string) => `tel:${phone.replace(/[^+\d]/g, "")}`;
+
 /** Where the quick actions go. Until a fact is supplied they lead to the
  *  "How to reach" section, which says plainly that it is missing. */
 export function actionLinks(site: Site, lang: Lang) {
   const visit = href(lang, "#visit");
   return {
-    call: site.phone ? `tel:${site.phone.replace(/[^+\d]/g, "")}` : visit,
+    call: site.phones ? telLink(site.phones[0]) : visit,
     directions: site.mapsUrl ?? visit,
     whatsapp: site.whatsapp ? `https://wa.me/${site.whatsapp.replace(/\D/g, "")}` : visit,
-    donate: href(lang, "donate"),
   };
 }
 
@@ -39,7 +40,15 @@ export function Shell({
     { name: "call", label: t.call },
     { name: "directions", label: t.directions },
     { name: "whatsapp", label: t.whatsapp },
-    { name: "donate", label: t.donate },
+  ];
+  const contact: { name: IconName; value: string | null | undefined; url: string }[] = [
+    { name: "directions", value: site.address?.[lang], url: links.directions },
+    ...(site.phones ?? [null]).map((phone) => ({
+      name: "call" as const,
+      value: phone,
+      url: phone ? telLink(phone) : links.call,
+    })),
+    { name: "whatsapp", value: site.whatsapp, url: links.whatsapp },
   ];
 
   return (
@@ -86,10 +95,6 @@ export function Shell({
           >
             {other === "en" ? "English" : "हिंदी"}
           </a>
-          <SoundToggle on={t.soundOn} off={t.soundOff} chant={chant} />
-          <a href={links.donate} className="btn hidden bg-gold text-brown hover:bg-cream lg:inline-flex">
-            {t.donate}
-          </a>
           <button
             type="button"
             popoverTarget="menu"
@@ -100,6 +105,7 @@ export function Shell({
               <path d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
+          <SoundToggle on={t.soundOn} off={t.soundOff} chant={chant} />
         </div>
       </header>
 
@@ -133,55 +139,92 @@ export function Shell({
         {children}
       </main>
 
-      <footer className="bg-brown pb-28 pt-12 text-cream lg:pb-12">
-        <div className="wrap">
-          <p className="font-display text-2xl text-gold">{site.name[lang]}</p>
-          <p className="mt-2">
-            {t.trustName}: {site.trust.name?.[lang] ?? t.missing}
-            <br />
-            {t.regNo}: {site.trust.registrationNumber ?? t.missing}
-          </p>
-          <h2 className="mt-6 text-xl text-gold">{t.social}</h2>
-          <ul className="flex flex-wrap gap-x-10">
-            {site.social.map(({ name, handle, url }) => (
-              <li key={name.en} className="flex min-h-12 items-center gap-2">
-                {name[lang]}:{" "}
-                {url ? (
-                  <a href={url} className="flex min-h-12 items-center font-bold underline underline-offset-4">
-                    {handle ?? name[lang]}
-                  </a>
-                ) : (
-                  <span>{handle ?? t.missing}</span>
-                )}
+      <footer className="relative isolate bg-brown pb-24 text-cream lg:pb-6">
+        <div className="studs" />
+        <div className="absolute left-1/2 top-2.5 flex -translate-x-1/2 -translate-y-1/2">
+          <DhalMark className="size-24 lg:size-28" />
+        </div>
+        <div className="wrap pt-15 lg:pt-19">
+          <div className="text-center">
+            <p className="text-balance font-display text-3xl leading-snug text-gold lg:text-4xl">{site.name[lang]}</p>
+            <p className="mt-2 leading-relaxed">
+              {t.trustName}: {site.trust.name?.[lang] ?? t.missing}
+              <span className="mx-3 hidden text-gold sm:inline" aria-hidden="true">•</span>
+              <br className="sm:hidden" />
+              {t.regNo}: {site.trust.registrationNumber ?? t.missing}
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-x-14 gap-y-9 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+            <nav aria-label={t.footerNav} className="md:max-lg:col-span-2">
+              <h2 className="footer-title">{t.footerNav}</h2>
+              <ul className="grid grid-cols-2 gap-x-6">
+                {PAGES.filter((p) => p.group === "main").map((p) => (
+                  <li key={p.slug}>
+                    <a
+                      href={href(lang, p.slug)}
+                      aria-current={p.slug === slug ? "page" : undefined}
+                      className="footer-link aria-[current]:font-bold"
+                    >
+                      {p.label[lang]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div>
+              <h2 className="footer-title">{t.contactTitle}</h2>
+              <ul>
+                {contact.map(({ name, value, url }) => (
+                  <li key={name + value}>
+                    <a href={url} className="footer-link">
+                      <span className="shrink-0">
+                        <Icon name={name} />
+                      </span>
+                      {value ?? t.missing}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="footer-title">{t.social}</h2>
+              <ul>
+                {site.social.map(({ name, handle, url }) => (
+                  <li key={name.en} className="flex min-h-12 flex-wrap items-center gap-x-2">
+                    {name[lang]}:
+                    {url ? (
+                      <a href={url} className="footer-link font-bold">{handle ?? name[lang]}</a>
+                    ) : (
+                      <span>{handle ?? t.missing}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <ul className="mt-8 flex flex-wrap justify-center gap-x-8 border-t border-gold/60 pt-3">
+            {PAGES.filter((p) => p.group === "policy").map((p) => (
+              <li key={p.slug}>
+                <a href={href(lang, p.slug)} className="footer-link">{p.label[lang]}</a>
               </li>
             ))}
           </ul>
-          <nav aria-label={t.footerNav} className="mt-6 border-t border-gold/50 pt-4">
-            <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-5">
-              {PAGES.map((p) => (
-                <li key={p.slug}>
-                  <a href={href(lang, p.slug)} className="flex min-h-12 items-center leading-snug underline-offset-4 hover:underline">
-                    {p.label[lang]}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
+        <p lang="hi" className="footer-mantra">श्री हनुमते नमः</p>
       </footer>
 
       <nav
         aria-label={t.quickNav}
         className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-gold bg-cream pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        <ul className="grid grid-cols-4">
+        <ul className="grid grid-cols-3">
           {bar.map(({ name, label }) => (
             <li key={name}>
               <a
                 href={links[name]}
-                className={`flex min-h-16 flex-col items-center justify-center text-sm font-bold leading-snug min-[22.5rem]:text-base ${
-                  name === "donate" ? "bg-sindoor text-cream" : "text-sindoor"
-                }`}
+                className="flex min-h-16 flex-col items-center justify-center text-sm font-bold leading-snug min-[22.5rem]:text-base text-sindoor"
               >
                 <Icon name={name} />
                 {label}

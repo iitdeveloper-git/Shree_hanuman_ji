@@ -32,7 +32,7 @@ export default async function Gallery({ params }: PageProps<"/[lang]/gallery">) 
 
   return (
     <Shell lang={lang} slug="gallery" site={site}>
-      <PageHero title={site.liveEmbedUrl ? c.titleLive : c.title} lead={lead[lang]} lang={lang} />
+      <PageHero title={site.liveEmbedUrl ? c.titleLive : c.title} lead={lead[lang]} photo={site.gallery?.[0]} lang={lang} />
 
       {site.liveEmbedUrl && (
         <Block title={c.live} tone="brown">

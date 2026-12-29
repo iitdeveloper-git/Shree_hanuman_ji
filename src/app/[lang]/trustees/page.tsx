@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DhalPhoto } from "@/components/Dhal";
 import { Missing } from "@/components/Missing";
-import { Block, FactList, PageHero, PersonOutline } from "@/components/parts";
+import { Block, FactList, PageHero, PersonOutline, PhotoCredits } from "@/components/parts";
 import { Shell } from "@/components/Shell";
 import { getSite } from "@/content/site";
 import { ui } from "@/content/ui";
@@ -10,8 +10,8 @@ import { href, isLang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 const lead = {
-  hi: "मंदिर और दान की ज़िम्मेदारी इन लोगों के पास है।",
-  en: "These are the people responsible for the temple and its donations.",
+  hi: "मंदिर की ज़िम्मेदारी इन लोगों के पास है।",
+  en: "These are the people responsible for the temple.",
 };
 const copy = {
   hi: { title: "न्यासी मंडल", message: "अध्यक्ष का संदेश", chairman: "अध्यक्ष", current: "वर्तमान न्यासी", term: "कार्यकाल", committees: "समितियाँ", members: "सदस्य", past: "पूर्व न्यासी", accounts: "ट्रस्ट के काग़ज़ और हिसाब देखें" },
@@ -33,7 +33,7 @@ export default async function Trustees({ params }: PageProps<"/[lang]/trustees">
 
   return (
     <Shell lang={lang} slug="trustees" site={site}>
-      <PageHero title={c.title} lead={lead[lang]} lang={lang} />
+      <PageHero title={c.title} lead={lead[lang]} photo={site.gallery?.[3]} lang={lang} />
 
       <Block title={c.message}>
         <figure className="grid items-center gap-8 lg:grid-cols-[18rem_1fr] lg:gap-14">
@@ -105,6 +105,9 @@ export default async function Trustees({ params }: PageProps<"/[lang]/trustees">
           />
         </div>
         <a href={href(lang, "transparency")} className="more mt-4 text-sindoor">{c.accounts}</a>
+      </div>
+      <div className="wrap pb-10">
+        <PhotoCredits photos={[site.gallery?.[3]]} lang={lang} />
       </div>
     </Shell>
   );

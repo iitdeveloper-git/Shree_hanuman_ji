@@ -6,7 +6,7 @@ import type { Lang } from "../lib/i18n";
 import { DhalMark, HeroRim } from "./Dhal";
 import { Icon } from "./Icon";
 import { Missing } from "./Missing";
-import { actionLinks } from "./Shell";
+import { actionLinks, telLink } from "./Shell";
 
 export function PhotoPending({ label, missing }: { label: string; missing: ReactNode }) {
   return (
@@ -23,11 +23,13 @@ export function SectionPhoto({
   photo,
   lang,
   sizes,
+  preload = false,
   children,
 }: {
   photo: Photo | null;
   lang: Lang;
   sizes: string;
+  preload?: boolean;
   children?: ReactNode;
 }) {
   if (!photo) return children;
@@ -37,6 +39,7 @@ export function SectionPhoto({
       alt={photo.alt[lang]}
       fill
       sizes={sizes}
+      preload={preload}
       className="object-cover"
       style={{ objectPosition: photo.focus }}
     />
@@ -114,7 +117,11 @@ export function Visit({ site, lang, title }: { site: Site; lang: Lang; title?: s
           lang={lang}
           rows={[
             { label: t.address, value: site.address?.[lang] },
-            { label: t.phone, value: site.phone, url: links.call },
+            ...(site.phones ?? [null]).map((phone, i) => ({
+              label: i ? `${t.phone} ${i + 1}` : t.phone,
+              value: phone,
+              url: phone ? telLink(phone) : undefined,
+            })),
             { label: t.whatsapp, value: site.whatsapp, url: links.whatsapp },
             { label: t.email, value: site.email, url: `mailto:${site.email}` },
           ]}
@@ -137,8 +144,8 @@ export function Visit({ site, lang, title }: { site: Site; lang: Lang; title?: s
   );
 }
 
-/** Top of every inner page. The photo, if any, sits in its own dhal beside the
- *  words on wide screens and below them on phones. */
+/** Top of every inner page: a whole dhal, never cut off, above the words on
+ *  phones and beside them on wider screens. Without a photo it is a small mark. */
 export function PageHero({
   title,
   lead,
@@ -153,28 +160,27 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-sindoor text-cream">
-      <div className="wrap relative py-10 lg:flex lg:min-h-[27rem] lg:flex-col lg:justify-center lg:py-16">
-        <div className="lg:max-w-[36rem]">
+    <section className="bg-sindoor text-cream">
+      <div className="wrap grid items-center gap-x-10 gap-y-5 pb-9 pt-6 sm:grid-cols-[1fr_auto] sm:py-10 lg:gap-x-16 lg:py-14">
+        <div className="max-sm:text-center">
           <h1 className="text-[clamp(2.25rem,1.5rem+3.5vw,4.5rem)] leading-tight">{title}</h1>
-          <p className="mt-3 text-xl leading-relaxed">{lead}</p>
-          {children}
+          <p className="mt-2 max-w-[36rem] text-balance text-xl leading-relaxed lg:mt-3">{lead}</p>
+          {children && <div className="max-w-[36rem]">{children}</div>}
         </div>
-      </div>
-      <div className={`page-dhal-box ${photo ? "" : "max-lg:hidden"}`}>
-        <div className="page-dhal">
-          {photo ? (
-            <>
-              <div className="absolute inset-[7%] overflow-hidden rounded-full bg-brown">
-                <SectionPhoto photo={photo} lang={lang} sizes="(min-width: 1024px) 40rem, 100vw" />
-              </div>
-              <HeroRim />
-            </>
-          ) : (
+        {photo ? (
+          <div className="page-dhal">
+            <div className="absolute inset-[7%] overflow-hidden rounded-full bg-brown">
+              <SectionPhoto photo={photo} lang={lang} preload sizes="(min-width: 640px) 34vw, 60vw" />
+            </div>
+            <HeroRim />
+          </div>
+        ) : (
+          <div className="page-dhal page-dhal-mark">
             <DhalMark className="size-full" />
-          )}
-        </div>
+          </div>
+        )}
       </div>
+      <div className="studs" />
     </section>
   );
 }

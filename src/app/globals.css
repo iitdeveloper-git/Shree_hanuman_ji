@@ -81,30 +81,6 @@
     border-color: var(--color-sindoor);
     box-shadow: 0 0 0 2px var(--color-sindoor);
   }
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    min-height: 3.25rem;
-    padding: 0.25rem 1.375rem;
-    border: 2px solid var(--color-sindoor);
-    border-radius: 999px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .chip input {
-    width: 1.25rem;
-    height: 1.25rem;
-    accent-color: var(--color-gold);
-  }
-  .chip:has(:checked) {
-    background: var(--color-sindoor);
-    color: var(--color-cream);
-  }
-  .chip:has(:focus-visible) {
-    outline: 3px solid var(--color-brown);
-    outline-offset: 3px;
-  }
   .more {
     display: inline-flex;
     align-items: center;
@@ -119,9 +95,8 @@
   }
 }
 
-/* Hero: up to tablets the whole dhal shows, so the murti is never cut off, and
-   it stays short enough for the name and timings to follow on the first screen.
-   On wide screens it is so large that only part of it fits. */
+/* Hero: the whole dhal always shows, so the murti is never cut off, and it stays
+   short enough for the name and timings to follow on the first screen. */
 .hero-dhal {
   position: relative;
   aspect-ratio: 1;
@@ -136,18 +111,15 @@
   background: var(--color-sand);
 }
 .hero-photo img {
-  object-position: var(--focus-mobile);
+  object-position: var(--focus);
 }
 @media (min-width: 64rem) {
   .hero-dhal {
     position: absolute;
-    width: 66vw; /* keeps the whole face in view at every width */
-    left: 46vw;
+    width: min(46vw, 100svh - 8.5rem, 40rem);
+    right: max(1.25rem, (100vw - 76rem) / 2 + 1.25rem);
     top: 50%;
     translate: 0 -50%;
-  }
-  .hero-photo img {
-    object-position: var(--focus);
   }
 }
 
@@ -165,30 +137,35 @@
   }
 }
 
-/* Inner pages: the same dhal, beside the words or rising from below them. */
-.page-dhal-box {
-  position: relative;
-  height: 15rem;
-}
+/* Inner pages: the same dhal, smaller. */
 .page-dhal {
-  position: absolute;
-  top: 0;
-  left: calc(50% - min(55vw, 15rem));
-  width: min(110vw, 30rem);
+  position: relative;
   aspect-ratio: 1;
+  width: clamp(9rem, 32svh, 15rem);
+  margin-inline: auto;
 }
-@media (min-width: 64rem) {
-  .page-dhal-box {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    height: auto;
-  }
+.page-dhal-mark {
+  width: 6.5rem;
+}
+@media (max-width: 39.99rem) {
   .page-dhal {
-    top: 50%;
-    left: 56vw;
-    width: 44rem;
-    translate: 0 -50%;
+    order: -1;
+  }
+}
+@media (min-width: 40rem) {
+  .page-dhal {
+    width: min(34vw, 25rem);
+  }
+  .page-dhal-mark {
+    width: min(22vw, 15rem);
+  }
+}
+/* Phone held sideways: the dhal fits between the header and the bottom bar. */
+@media (max-height: 30rem) and (min-width: 40rem) and (max-width: 63.99rem) {
+  .page-dhal {
+    align-self: start;
+    margin-top: -1.5rem;
+    width: clamp(10rem, 100svh - 12rem, 34vw);
   }
 }
 
@@ -225,19 +202,43 @@
   }
 }
 
+/* The photo strip: each copy of the list slides left by its own width, so the
+   loop has no seam. It can still be swiped by hand. */
 .strip {
   display: flex;
-  gap: 1rem;
   overflow-x: auto;
-  scroll-snap-type: x proximity;
-  padding-inline: max(1.25rem, (100vw - 76rem) / 2 + 1.25rem);
-  scroll-padding-inline: max(1.25rem, (100vw - 76rem) / 2 + 1.25rem);
   padding-block: 0.75rem 1.25rem;
-  scrollbar-color: var(--color-sindoor) var(--color-sand);
+  scrollbar-width: none;
 }
-.strip > li {
+.strip > ul {
+  display: flex;
   flex: none;
-  scroll-snap-align: start;
+  gap: 1rem;
+  padding-right: 1rem;
+  animation: glide var(--strip-time) linear infinite;
+  will-change: transform;
+}
+.strip li {
+  flex: none;
+}
+.strip[data-still] > ul,
+.strip:focus-visible > ul {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .strip:hover > ul {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip > ul[aria-hidden] {
+    display: none;
+  }
+}
+@keyframes glide {
+  to {
+    transform: translateX(-100%);
+  }
 }
 
 /* Motion is decoration only: everything is readable without it, and it runs
@@ -292,6 +293,102 @@
 @keyframes rise {
   from {
     translate: 0 4rem;
+  }
+}
+
+/* A studded gold edge like the rim of the dhal: under page heroes, over the footer. */
+.studs {
+  height: 1.25rem;
+  border-block: 3px solid var(--color-brown);
+  background: radial-gradient(circle, var(--color-brown) 2.5px, transparent 3px) center / 1.5rem 100% var(--color-gold);
+}
+.footer-title {
+  margin-bottom: 0.375rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 2px solid var(--color-gold);
+  color: var(--color-gold);
+  font-size: 1.375rem;
+}
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  line-height: 1.4;
+  text-underline-offset: 0.3em;
+}
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+/* Watermark behind the footer links, in Hindi on both language versions.
+   Sized by the screen width so it always fills one line. */
+.footer-mantra {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 9.75rem; /* clear of the policy links and the bottom bar */
+  z-index: -1;
+  font-family: var(--font-display);
+  font-size: 18vw;
+  line-height: 1.5; /* room for the matras */
+  text-align: center;
+  white-space: nowrap;
+  color: #5c2c10; /* solid: see-through letters show darker spots where they join */
+}
+@media (min-width: 64rem) {
+  .footer-mantra {
+    bottom: 0;
+  }
+}
+
+/* "राम" drifting out of the speaker, down and to the left so it stays on screen.
+   Gold with a dark edge reads on every background. Hidden without motion. */
+.ram-naam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ram-naam > span {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.5;
+  color: var(--color-gold);
+  text-shadow:
+    0 0 2px var(--color-brown),
+    0 0 3px var(--color-brown),
+    0 1px 6px var(--color-brown);
+  opacity: 0;
+  animation: ram-naam 6s linear infinite;
+}
+.ram-naam > span:nth-child(2) {
+  --x: -1.5rem;
+  animation-delay: 1.5s;
+}
+.ram-naam > span:nth-child(3) {
+  --x: -8rem;
+  animation-delay: 3s;
+}
+.ram-naam > span:nth-child(4) {
+  --x: -3.5rem;
+  animation-delay: 4.5s;
+}
+@keyframes ram-naam {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  15% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x, -5.5rem), 11rem) scale(1.15);
   }
 }
 
@@ -517,15 +614,6 @@ html:has(.intro[open]) {
   }
   .intro-latin {
     display: none;
-  }
-}
-/* Sits in the header row, so it never covers a title or the timings. Very wide
-   screens show the full menu there, so it hangs just below the header instead. */
-@media (min-width: 80rem) {
-  .sound-toggle {
-    position: absolute;
-    right: 0.75rem;
-    top: calc(100% + 0.75rem);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

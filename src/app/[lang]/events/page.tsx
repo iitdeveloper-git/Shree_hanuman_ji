@@ -40,7 +40,7 @@ export default async function Events({ params }: PageProps<"/[lang]/events">) {
     <Shell lang={lang} slug="events" site={site}>
       <PageHero title={c.title} lead={lead[lang]} photo={next?.photo} lang={lang}>
         {next && (
-          <div className="mt-6">
+          <div className="mt-4 max-sm:[&>p]:justify-center">
             <p className="text-xl font-bold">{t.festivalTitle}: {next.name[lang]}</p>
             <DaysLeft date={next.date} lang={lang} />
           </div>

@@ -12,7 +12,7 @@ export function templeJsonLd(site: Site, lang: Lang): string {
     name: site.name[lang],
     alternateName: site.name[lang === "hi" ? "en" : "hi"],
     url: new URL(href(lang), SITE_URL).href,
-    telephone: site.phone ?? undefined,
+    telephone: site.phones ?? undefined,
     email: site.email ?? undefined,
     address: site.address?.[lang],
     hasMap: site.mapsUrl ?? undefined,

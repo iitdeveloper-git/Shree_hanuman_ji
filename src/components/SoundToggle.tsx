@@ -116,12 +116,20 @@ export function SoundToggle({ on, off, chant }: { on: string; off: string; chant
         if (playing) void ctx?.suspend();
         else start(chant);
       }}
-      className="sound-toggle grid size-12 shrink-0 cursor-pointer place-items-center rounded-full border-gold bg-brown text-gold xl:border-2"
+      className="relative grid size-12 shrink-0 min-[87.5rem]:absolute min-[87.5rem]:right-4 cursor-pointer place-items-center rounded-full text-gold"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="currentColor" />
         <path d={playing ? "M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" : "M16 9.500l5 5M21 9.500l-5 5"} />
       </svg>
+      {/* While the chant plays, the name of Ram drifts out of the speaker. */}
+      {playing && (
+        <span lang="hi" aria-hidden="true" className="ram-naam">
+          {[0, 1, 2, 3].map((i) => (
+            <span key={i}>राम</span>
+          ))}
+        </span>
+      )}
     </button>
   );
 }

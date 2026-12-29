@@ -52,14 +52,14 @@ export function Shell({
       </a>
 
       {site.isSample && (
-        <aside className="bg-sand px-5 py-1 text-center font-bold leading-snug text-brown">{t.sample}</aside>
+        <aside className="bg-sand px-5 py-1 text-center text-sm font-bold leading-snug text-brown sm:text-lg">{t.sample}</aside>
       )}
 
       <header className="sticky top-0 z-40 border-b border-gold/40 bg-brown text-cream">
-        <div className="wrap flex min-h-16 items-center gap-2 py-1.5 xl:gap-3">
-          <a href={href(lang)} className="flex min-h-12 min-w-0 items-center gap-3">
-            <DhalMark className="size-12" />
-            <span className="max-w-48 font-display text-lg leading-snug text-gold sm:max-w-none">
+        <div className="wrap flex min-h-16 items-center py-1.5 sm:gap-2 xl:gap-3">
+          <a href={href(lang)} className="flex min-h-12 min-w-0 items-center gap-2 sm:gap-3">
+            <DhalMark className="size-10 max-[22.99rem]:hidden sm:size-12" />
+            <span className="max-w-48 text-balance font-display text-[0.9375rem] leading-snug text-gold sm:max-w-none sm:text-lg">
               {site.name[lang]}
             </span>
           </a>
@@ -86,6 +86,7 @@ export function Shell({
           >
             {other === "en" ? "English" : "हिंदी"}
           </a>
+          <SoundToggle on={t.soundOn} off={t.soundOff} chant={chant} />
           <a href={links.donate} className="btn hidden bg-gold text-brown hover:bg-cream lg:inline-flex">
             {t.donate}
           </a>
@@ -100,7 +101,6 @@ export function Shell({
             </svg>
           </button>
         </div>
-        <SoundToggle on={t.soundOn} off={t.soundOff} chant={chant} />
       </header>
 
       <nav id="menu" popover="auto" aria-label={t.mainNav} className="menu bg-cream text-brown">
@@ -179,7 +179,7 @@ export function Shell({
             <li key={name}>
               <a
                 href={links[name]}
-                className={`flex min-h-16 flex-col items-center justify-center text-base font-bold leading-snug ${
+                className={`flex min-h-16 flex-col items-center justify-center text-sm font-bold leading-snug min-[22.5rem]:text-base ${
                   name === "donate" ? "bg-sindoor text-cream" : "text-sindoor"
                 }`}
               >

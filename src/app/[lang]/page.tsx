@@ -66,8 +66,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       )}
 
       {/* Hero: the photo has its own space; no text or button sits over it. */}
-      <section className="relative isolate overflow-hidden bg-sindoor text-cream lg:min-h-[min(calc(100svh-6.5rem),54rem)]">
-        <div className="relative h-[clamp(14rem,70svh-17rem,24rem)] lg:static lg:h-0">
+      <section className="hero relative isolate overflow-hidden bg-sindoor text-cream lg:min-h-[min(calc(100svh-6.5rem),54rem)]">
+        <div className="relative pt-3 lg:static lg:h-0 lg:pt-0">
           <div className="hero-dhal">
             <div
               className="hero-photo"
@@ -82,7 +82,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   alt={site.murtiPhoto.alt[lang]}
                   fill
                   preload
-                  sizes="(min-width: 1024px) 60vw, (min-width: 640px) 480px, 110vw"
+                  sizes="(min-width: 1024px) 60vw, 88vw"
                   className="object-cover"
                 />
               ) : (
@@ -144,7 +144,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <SectionPhoto photo={site.bhandara.photo} lang={lang} sizes="100vw" />
           <div className="veil" />
         </div>
-        <div className="wrap pb-14 pt-40 lg:pb-20">
+        <div className="wrap veil-text pb-14 pt-40 lg:pb-20">
           <div className="rise lg:w-1/2">
             <p className="font-display text-[clamp(8rem,4rem+17vw,20rem)] leading-[0.85]" aria-hidden="true">365</p>
             <h2 className="title mt-4">{site.bhandara.title[lang]}</h2>
@@ -215,7 +215,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <SectionPhoto photo={festival?.photo ?? null} lang={lang} sizes="100vw" />
           {festival?.photo && <div className="veil" />}
         </div>
-        <div className="wrap pb-14 pt-48 lg:py-24">
+        <div className={`wrap pb-14 pt-48 lg:py-24 ${festival?.photo ? "veil-text" : ""}`}>
           <div className="rise lg:w-1/2">
             <h2 className="text-2xl">{t.festivalTitle}</h2>
             <p className="title mt-2 font-display leading-snug">

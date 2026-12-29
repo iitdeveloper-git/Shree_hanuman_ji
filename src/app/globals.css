@@ -69,6 +69,7 @@
   }
   .field :is(input, select, textarea) {
     width: 100%;
+    min-width: 0; /* iOS date fields are otherwise wider than the screen */
     min-height: 3.25rem;
     padding: 0.625rem 1rem;
     border: 2px solid var(--color-brown);
@@ -118,13 +119,14 @@
   }
 }
 
-/* Hero: the photo sits inside a dhal so large that only part of it fits. */
+/* Hero: up to tablets the whole dhal shows, so the murti is never cut off, and
+   it stays short enough for the name and timings to follow on the first screen.
+   On wide screens it is so large that only part of it fits. */
 .hero-dhal {
-  position: absolute;
+  position: relative;
   aspect-ratio: 1;
-  width: 128vw;
-  left: -14vw;
-  bottom: 0;
+  width: clamp(13rem, 46svh, min(88vw, 28rem));
+  margin-inline: auto;
 }
 .hero-photo {
   position: absolute;
@@ -136,22 +138,30 @@
 .hero-photo img {
   object-position: var(--focus-mobile);
 }
-@media (min-width: 40rem) and (max-width: 63.99rem) {
-  .hero-dhal {
-    width: 34rem;
-    left: calc(50% - 17rem);
-  }
-}
 @media (min-width: 64rem) {
   .hero-dhal {
+    position: absolute;
     width: 66vw; /* keeps the whole face in view at every width */
     left: 46vw;
-    bottom: auto;
     top: 50%;
     translate: 0 -50%;
   }
   .hero-photo img {
     object-position: var(--focus);
+  }
+}
+
+/* Phone held sideways: the whole dhal on the left, name and timings on the right. */
+@media (orientation: landscape) and (max-height: 30rem) and (min-width: 36rem) and (max-width: 63.99rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: 42% 58%;
+  }
+  .hero-dhal {
+    width: clamp(10rem, 100svh - 11rem, 94%); /* fits between the header and the bottom bar */
+  }
+  .hero h1 {
+    font-size: 1.5rem;
   }
 }
 
@@ -198,14 +208,19 @@
   flex-direction: column;
 }
 
-/* Dark only behind the text (AA contrast on any photo); the rest stays clear. */
-.veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgb(58 14 8 / 0.82) 74%, rgb(58 14 8 / 0.1));
+/* Dark only behind the text (AA contrast on any photo); the rest stays clear.
+   On phones the shade belongs to the text box, so it grows with the words and
+   fades out over the empty 10rem above them. */
+@media (max-width: 63.99rem) {
+  .veil-text {
+    max-width: none;
+    background: linear-gradient(to bottom, transparent, rgb(58 14 8 / 0.82) 10rem);
+  }
 }
 @media (min-width: 64rem) {
   .veil {
+    position: absolute;
+    inset: 0;
     background: linear-gradient(to right, rgb(58 14 8 / 0.86) 46%, rgb(58 14 8 / 0.05) 78%);
   }
 }
@@ -504,11 +519,14 @@ html:has(.intro[open]) {
     display: none;
   }
 }
-/* Hangs from the sticky header, clear of the timings and the murti's face. */
-.sound-toggle {
-  position: absolute;
-  right: 0.75rem;
-  top: calc(100% + 0.75rem);
+/* Sits in the header row, so it never covers a title or the timings. Very wide
+   screens show the full menu there, so it hangs just below the header instead. */
+@media (min-width: 80rem) {
+  .sound-toggle {
+    position: absolute;
+    right: 0.75rem;
+    top: calc(100% + 0.75rem);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   /* Settles by itself after a few seconds. */

@@ -31,7 +31,7 @@ export const sampleContent: Partial<Site> = {
     name: { hi: "नमूना मंदिर ट्रस्ट", en: "Sample Temple Trust" },
     registrationNumber: "SAMPLE-0000",
   },
-  murtiPhoto: photo("murti", "हनुमान जी की मूर्ति", "murti of Hanuman ji", "Rabs003", "CC BY-SA 4.0", "Hanuman_Idol,_Hanuman_Dhoka,_Kathmandu.JPG", "50% 42%", "50% 4%"),
+  murtiPhoto: photo("murti", "हनुमान जी की मूर्ति", "murti of Hanuman ji", "Rabs003", "CC BY-SA 4.0", "Hanuman_Idol,_Hanuman_Dhoka,_Kathmandu.JPG", "50% 42%", "50% 60%"),
   address: {
     hi: "123, नमूना मंदिर मार्ग, नमूना नगर, नमूना राज्य 000000",
     en: "123, Sample Mandir Marg, Sample Nagar, Sample State 000000",

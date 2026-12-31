@@ -12,6 +12,7 @@
 
 @layer base {
   html {
+    color-scheme: only light; /* stops browsers from auto-darkening the temple colours */
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
@@ -333,7 +334,10 @@
   line-height: 1.5; /* room for the matras */
   text-align: center;
   white-space: nowrap;
-  color: #5c2c10; /* solid: see-through letters show darker spots where they join */
+  /* A light colour, faded as a whole: forced dark modes turn dark text light.
+     Not a see-through colour, which shows darker spots where letters join. */
+  color: var(--color-gold);
+  opacity: 0.2;
 }
 @media (min-width: 64rem) {
   .footer-mantra {
